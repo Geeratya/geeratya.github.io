@@ -63,6 +63,8 @@ pre code{background:none;border:0;padding:0}
 .win .bar{height:28px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--accent)}
 .win .bar i{width:9px;height:9px;border-radius:50%;background:var(--term)}
 .win img,.win video{display:block;width:100%;height:auto}
+.win a.shot{display:block;cursor:zoom-in}
+.win a.shot:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
 
 /* Layout: a left rail on wide screens, a top bar on narrow ones */
 .rail{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding:.7rem 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.9rem}
@@ -77,7 +79,7 @@ pre code{background:none;border:0;padding:0}
  .rail ol{flex-direction:column;gap:.5rem}
  .rail .gh-link{margin-top:auto}
 }
-main{padding:0 16px 4rem;max-width:62rem;width:100%}
+main{padding:0 16px 4rem;max-width:78rem;width:100%}
 @media (min-width:64rem){main{padding:0 3rem 5rem}}
 section{padding-top:4.5rem}
 h1,h2,h3{font-family:var(--mono);line-height:1.2;margin:0}
@@ -98,19 +100,28 @@ h3{font-size:1.1rem;margin-bottom:.4rem}
 .btn:hover{filter:brightness(1.1)}
 .keys{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:0 0 2rem;padding:0;list-style:none;color:var(--muted);font-size:.95rem}
 
-/* Tour: screenshot and caption pairs */
-.tour{display:grid;gap:3.5rem;margin-top:2.5rem}
+/* Tour: a caption, then the still at the full width of the column (click opens it full size) */
+.tour{display:grid;gap:4rem;margin-top:2.5rem}
 .step{display:grid;gap:1rem}
-.step .txt{font-size:1rem}
+.step .txt{font-size:1rem;max-width:44rem}
 .step .txt p{margin:0;color:var(--muted)}
-.duo{display:grid;gap:1rem}
-@media (min-width:56rem){
- .step{grid-template-columns:minmax(0,1fr) 17rem;align-items:start;gap:2rem}
- .step:nth-child(even){grid-template-columns:17rem minmax(0,1fr)}
- .step:nth-child(even) .txt{order:-1}
- .duo{grid-template-columns:1fr 1fr}
- .step.wide{grid-template-columns:1fr}
-}
+.duo{display:grid;gap:1.5rem}
+.hint{margin:.6rem 0 0;color:var(--muted);font-size:.9rem}
+
+/* Lightbox: a still at full size over the page */
+.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#080b09;color:#e9e6de}
+.lb::backdrop{background:#080b09}
+.lb[open]{display:flex;flex-direction:column}
+.lb figure{flex:1;min-height:0;margin:0;padding:3.2rem 1rem .5rem;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;border:2px solid var(--accent);border-radius:8px;background:var(--term)}
+.lb figcaption{padding:.5rem 1rem 1rem;text-align:center;font-size:.95rem;color:#aaaea3}
+.lb button{position:absolute;font:1.1rem var(--mono);color:#e9e6de;background:rgb(21 29 24/.85);border:1px solid #2b382f;border-radius:8px;width:2.6rem;height:2.6rem;cursor:pointer}
+.lb button:hover,.lb button:focus-visible{border-color:#6fae84;color:#6fae84;outline:none}
+.lb .close{top:.6rem;right:.8rem}
+.lb .prev,.lb .next{top:50%;transform:translateY(-50%)}
+.lb .prev{left:.8rem}
+.lb .next{right:.8rem}
+@media (max-width:40rem){.lb .prev,.lb .next{top:.6rem;transform:none}.lb .next{left:4rem;right:auto}.lb figure{display:block;overflow:auto;padding:3.8rem 0 1rem;cursor:auto}.lb img{max-width:none;max-height:none;height:100%;min-height:20rem}.lb figcaption{display:none}}
 
 /* The rest of the list */
 .more{columns:2 20rem;column-gap:2.5rem;margin:1.5rem 0;padding:0;list-style:none}
@@ -188,9 +199,9 @@ footer a{display:inline-flex;align-items:center;gap:.4rem;vertical-align:middle}
 </ul>
 <figure class="win">
 <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-<video width="1920" height="1040" controls muted playsinline preload="metadata" poster="media/board.webp" aria-label="Geeratya demo: a sprint board, an issue, a Kanban board and a status change">
+<video width="1100" height="684" controls muted playsinline preload="metadata" poster="media/demo-poster.webp" aria-label="Geeratya demo: a sprint board, an issue, a Kanban board and a status change">
 <source src="media/demo.webm" type="video/webm">
-<img src="media/demo.gif" alt="Geeratya demo: a sprint board, an issue, a Kanban board and a status change" width="1100" height="596">
+<img src="media/demo.gif" alt="Geeratya demo: a sprint board, an issue, a Kanban board and a status change" width="960" height="597">
 </video>
 </figure>
 </header>
@@ -201,53 +212,47 @@ footer a{display:inline-flex;align-items:center;gap:.4rem;vertical-align:middle}
 <div class="tour">
 
 <div class="step">
-<figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-<img src="media/board.webp" width="1920" height="1040" loading="lazy" decoding="async" alt="Kanban board with four columns (To Do, In Progress, In Review, Done), each holding cards with epic, summary, labels, type and story points">
-</figure>
 <div class="txt"><h3>Kanban board</h3><p>The board's own columns, with cards you can move. Moving a card to another column changes its status.</p></div>
+<figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="shot" href="media/board.webp"><img src="media/board.webp" width="1650" height="960" loading="lazy" decoding="async" alt="Kanban board with four columns (To Do, In Progress, In Review, Done), each holding cards with epic, summary, labels, type, story points, priority and assignee"></a>
+</figure>
 </div>
 
 <div class="step">
-<figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-<img src="media/backlog.webp" width="1920" height="1040" loading="lazy" decoding="async" alt="Backlog as sprints: an active sprint with its goal and issues, the next sprint, and the backlog, with status, assignee, points and epic columns">
-</figure>
 <div class="txt"><h3>Backlog and sprints</h3><p>The backlog, with ranking. On Scrum boards: the backlog as sprints, moving issues between sprints, and creating, starting and completing sprints.</p></div>
+<figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="shot" href="media/backlog.webp"><img src="media/backlog.webp" width="1650" height="960" loading="lazy" decoding="async" alt="Backlog as sprints: the active sprint with its goal and issues, the next sprint, and the backlog, with status, assignee, points and epic columns"></a>
+</figure>
 </div>
 
 <div class="step">
-<figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-<img src="media/jql-search.webp" width="1920" height="1040" loading="lazy" decoding="async" alt="A JQL query as a tab, listing four matching issues with key, type, summary and epic">
-</figure>
 <div class="txt"><h3>JQL and saved filters</h3><p>A JQL query or a saved filter opens as an issue list in its own tab. Tabs sit over the active site, and a local cache lets views open instantly.</p></div>
+<figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="shot" href="media/jql-search.webp"><img src="media/jql-search.webp" width="1650" height="960" loading="lazy" decoding="async" alt="A JQL query as a third tab, listing four matching issues with key, type, summary, status, assignee and epic"></a>
+</figure>
 </div>
 
 <div class="step">
+<div class="txt"><h3>Issue view and comments</h3><p>Description and comments as formatted text, plus sub-tasks, an epic's children, linked issues and remote links. Add, edit and delete comments without leaving the terminal, and copy text from the view to the system clipboard.</p></div>
 <figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-<img src="media/issue-detail.webp" width="1920" height="1040" loading="lazy" decoding="async" alt="Issue view with Description, Comments and Details sections; the description with its acceptance criteria shown as formatted text">
+<a class="shot" href="media/issue-detail.webp"><img src="media/issue-detail.webp" width="1650" height="960" loading="lazy" decoding="async" alt="Issue view over the board: description with acceptance criteria as formatted text, linked issues, comments with author and age, and a details pane with status, priority, assignee, labels, epic, sprint and story points"></a>
 </figure>
-<div class="txt"><h3>Issue view</h3><p>Description and comments as formatted text, plus sub-tasks, an epic's children, linked issues and remote links. Copy text from it to the system clipboard.</p></div>
 </div>
 
 <div class="step">
-<figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-<img src="media/issue-comments.webp" width="1920" height="1040" loading="lazy" decoding="async" alt="The comments of an issue, newest first, with author, age and text">
-</figure>
-<div class="txt"><h3>Comments</h3><p>Add, edit and delete comments without leaving the terminal.</p></div>
-</div>
-
-<div class="step wide">
+<div class="txt"><h3>Change status</h3><p>Pick the target status from a filtered list, or move the card on the board. Jira has no undo, so check the target before you accept.</p></div>
 <div class="duo">
 <figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-<img src="media/status-picker.webp" width="1920" height="1040" loading="lazy" decoding="async" alt="A small dialog titled Change status, with the target status In Review typed into a filter">
+<a class="shot" href="media/status-picker.webp"><img src="media/status-picker.webp" width="1650" height="960" loading="lazy" decoding="async" alt="The issue view with a small Move to list on its status, the target status In Review typed into the filter"></a>
 </figure>
 <figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-<img src="media/status-changed.webp" width="1920" height="1040" loading="lazy" decoding="async" alt="The issue list again after the change, with the issue now in the new status">
+<a class="shot" href="media/status-changed.webp"><img src="media/status-changed.webp" width="1650" height="960" loading="lazy" decoding="async" alt="The issue list again after the change, with the issue now in the new status"></a>
 </figure>
 </div>
-<div class="txt"><h3>Change status</h3><p>Pick the target status from a filtered list, or move the card on the board. Jira has no undo, so check the target before you accept.</p></div>
 </div>
 
 </div>
+<p class="hint">Click a screenshot to see it full size.</p>
 </section>
 
 <!-- Features mirror README.md; update both together. -->
@@ -312,6 +317,25 @@ footer a{display:inline-flex;align-items:center;gap:.4rem;vertical-align:middle}
 <p><a href="https://github.com/Aleksanderis/Geeratya"><svg class="gh" aria-hidden="true"><use href="#gh"/></svg>GitHub</a> · MIT License</p>
 </footer>
 </main>
+<dialog class="lb" id="lb" aria-label="Screenshot">
+<button type="button" class="close" aria-label="Close" title="Close (Esc)">&#x2715;</button>
+<button type="button" class="prev" aria-label="Previous screenshot" title="Previous (Left arrow)">&#x2190;</button>
+<button type="button" class="next" aria-label="Next screenshot" title="Next (Right arrow)">&#x2192;</button>
+<figure><img alt=""></figure>
+<figcaption></figcaption>
+</dialog>
+<script>
+(function(){var d=document.getElementById("lb");if(!d||typeof d.showModal!=="function")return;
+var links=[].slice.call(document.querySelectorAll("a.shot")),img=d.querySelector("img"),cap=d.querySelector("figcaption"),i=0,back=null;
+function show(n){i=(n+links.length)%links.length;var l=links[i],t=l.querySelector("img");img.src=l.href;img.alt=t.alt;cap.textContent=t.alt+" ("+(i+1)+" of "+links.length+")"}
+links.forEach(function(l,n){l.addEventListener("click",function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();back=l;show(n);d.showModal()})});
+d.querySelector(".close").addEventListener("click",function(){d.close()});
+d.querySelector(".prev").addEventListener("click",function(){show(i-1)});
+d.querySelector(".next").addEventListener("click",function(){show(i+1)});
+d.querySelector("figure").addEventListener("click",function(){d.close()});
+d.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){show(i-1);e.preventDefault()}else if(e.key==="ArrowRight"){show(i+1);e.preventDefault()}});
+d.addEventListener("close",function(){img.removeAttribute("src");if(back)back.focus()})})();
+</script>
 <script>
 (function(){var b=document.getElementById("theme"),r=document.documentElement,o=["system","light","dark"];
 function cur(){var t=r.dataset.theme;return t==="light"||t==="dark"?t:"system"}
