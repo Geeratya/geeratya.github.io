@@ -56,7 +56,6 @@ code,kbd,pre{font-family:var(--mono);font-size:.9em}
 code{background:var(--panel);border:1px solid var(--line);padding:.05rem .35rem;border-radius:4px}
 p,li{text-wrap:pretty}
 ::selection{background:var(--accent);color:var(--on-accent)}
-kbd+kbd{margin-left:.25em}
 kbd{display:inline-block;min-width:1.8em;text-align:center;padding:.05rem .45rem;border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;background:var(--raise);color:var(--fg)}
 pre{margin:0;padding:1rem 1.2rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
 pre code{background:none;border:0;padding:0}
@@ -66,11 +65,12 @@ pre code{background:none;border:0;padding:0}
 .win .bar{min-height:28px;display:flex;align-items:center;gap:6px;padding:7px 12px;background:var(--accent)}
 .win .bar i{width:9px;height:9px;border-radius:50%;background:var(--term)}
 .win .bar .t{margin-left:auto;font:600 .78rem/1 var(--mono);color:var(--on-accent)}
-.win .bar .t svg{width:.95rem;height:.95rem;vertical-align:-.2em;margin-left:.35rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .win img,.win video{display:block;width:100%;height:auto}
 .win a.shot{display:block;cursor:zoom-in;position:relative}
-.win a.shot::before{content:"Loading screenshot";position:absolute;inset:0;display:grid;place-items:center;font:.85rem var(--mono);color:#aaaea3}
+.win a.shot::before{content:"Loading screenshot"/"";position:absolute;inset:0;display:grid;place-items:center;font:.85rem var(--mono);color:#aaaea3}
 .win a.shot img{position:relative}
+.win a.shot::after{content:"";position:absolute;right:10px;bottom:10px;width:32px;height:32px;border:1px solid #6fae84;border-radius:6px;background:rgb(16 21 18/.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236fae84' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center/16px no-repeat}
+.win a.shot:hover::after{background-color:#151d18}
 .win a.shot:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
 
 /* Layout: a left rail on wide screens, a top bar on narrow ones */
@@ -104,8 +104,7 @@ h3{font-size:1.1rem;margin-bottom:.4rem}
 .hero h1 span{color:var(--accent)}
 .hero .lead{font-size:1.3rem;line-height:1.45;max-width:40rem;margin:1rem 0 .7rem}
 .hero .what{max-width:40rem;margin:0}
-.latest{margin:-.4rem 0 1.4rem;color:var(--muted);font:.85rem var(--mono)}
-.latest[hidden]{display:none}
+.latest{margin:-.4rem 0 1.4rem;min-height:1.65em;color:var(--muted);font:.85rem/1.65 var(--mono)}
 .btns{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.4rem 0 1.2rem;font-family:var(--mono);font-size:.95rem}
 .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.6rem 1.1rem;border-radius:8px;text-decoration:none;border:2px solid var(--accent)}
 .btn.main{background:var(--accent);color:var(--on-accent);font-weight:700}
@@ -129,7 +128,7 @@ h3{font-size:1.1rem;margin-bottom:.4rem}
 .lb[open]{display:flex;flex-direction:column}
 .lb figure{flex:1;min-height:0;margin:0;padding:3.2rem 1rem .5rem;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
 .lb img{max-width:100%;max-height:100%;width:auto;height:auto;border:2px solid var(--accent);border-radius:8px;background:var(--term)}
-.lb figcaption{padding:.5rem 1rem 1rem;text-align:center;font-size:.95rem;color:#aaaea3}
+.lb .cap{padding:.5rem 1rem 1rem;text-align:center;font-size:.95rem;color:#aaaea3}
 .lb button{position:absolute;font:1.1rem var(--mono);color:#e9e6de;background:rgb(21 29 24/.85);border:1px solid #2b382f;border-radius:8px;width:2.6rem;height:2.6rem;cursor:pointer}
 .lb button:hover,.lb button:focus-visible{border-color:#6fae84;color:#6fae84;outline:none}
 .lb .close{top:.6rem;right:.8rem}
@@ -137,7 +136,7 @@ h3{font-size:1.1rem;margin-bottom:.4rem}
 .lb .prev{left:.8rem}
 .lb .next{right:.8rem}
 .lb .sw{display:none}
-@media (max-width:40rem){.lb .prev,.lb .next{top:.6rem;transform:none}.lb .next{left:4rem;right:auto}.lb figure{display:block;overflow:auto;padding:3.8rem 0 1rem;cursor:auto}.lb img{max-width:none;max-height:none;height:100%;min-height:20rem}.lb figcaption{position:absolute;top:.6rem;left:7.4rem;right:4rem;padding:0;line-height:2.6rem;text-align:left;font:.85rem var(--mono)}.lb .ct{display:none}.lb .sw{display:inline}}
+@media (max-width:40rem){.lb .prev,.lb .next{top:.6rem;transform:none}.lb .next{left:4rem;right:auto}.lb figure{display:block;overflow:auto;padding:3.8rem 0 1rem;cursor:auto}.lb img{max-width:none;max-height:none;height:100%;min-height:20rem}.lb .cap{position:absolute;top:.6rem;left:7.4rem;right:4rem;padding:0;line-height:2.6rem;text-align:left;font:.85rem var(--mono)}.lb .ct{display:none}.lb .sw{display:inline}}
 
 /* The rest of the list */
 .more{columns:2 20rem;column-gap:2.5rem;margin:1.5rem 0;padding:0;list-style:none}
@@ -220,9 +219,9 @@ footer a{display:inline-flex;align-items:center;gap:.4rem;vertical-align:middle}
 <a class="btn main" href="#install">Install</a>
 <a class="btn alt" href="https://github.com/Aleksanderis/Geeratya"><svg class="gh" aria-hidden="true"><use href="#gh"/></svg>View on GitHub</a>
 </div>
-<p class="latest" id="latest" hidden></p>
+<p class="latest" id="latest"></p>
 <ul class="keys" aria-label="A few keys">
-<li><kbd>j</kbd><kbd>k</kbd> move</li>
+<li><kbd>j</kbd> / <kbd>k</kbd> move</li>
 <li><kbd>Enter</kbd> open</li>
 <li><kbd>:</kbd> commands</li>
 <li><kbd>?</kbd> help</li>
@@ -245,16 +244,16 @@ footer a{display:inline-flex;align-items:center;gap:.4rem;vertical-align:middle}
 
 <div class="step">
 <div class="txt"><h3>Kanban board</h3><p>The board's own columns, with cards you can move. Moving a card to another column changes its status.</p>
-<ul class="keys" aria-label="Keys on the board"><li><kbd>h</kbd><kbd>l</kbd> column</li><li><kbd>j</kbd><kbd>k</kbd> card</li><li><kbd>Alt-l</kbd><kbd>Alt-h</kbd> move the card</li><li><kbd>Enter</kbd> open</li></ul></div>
-<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t" aria-hidden="true">Board<svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+<ul class="keys" aria-label="Keys on the board"><li><kbd>h</kbd> / <kbd>l</kbd> column</li><li><kbd>j</kbd> / <kbd>k</kbd> card</li><li><kbd>Alt-l</kbd> / <kbd>Alt-h</kbd> move the card</li><li><kbd>Enter</kbd> open</li></ul></div>
+<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t" aria-hidden="true">Board</span></div>
 <a class="shot" href="media/board.webp"><img src="media/board.webp" width="1650" height="960" decoding="async" alt="Kanban board with four columns (To Do, In Progress, In Review, Done), each holding cards with epic, summary, labels, type, story points, priority and assignee"></a>
 </figure>
 </div>
 
 <div class="step">
 <div class="txt"><h3>Backlog and sprints</h3><p>The backlog, with ranking. On Scrum boards: the backlog as sprints, moving issues between sprints, and creating, starting and completing sprints.</p>
-<ul class="keys" aria-label="Keys in the backlog"><li><kbd>Alt-k</kbd><kbd>Alt-j</kbd> rank</li><li><kbd>Space</kbd><kbd>s</kbd><kbd>m</kbd> move to a sprint</li><li><kbd>Space</kbd><kbd>s</kbd><kbd>s</kbd> start the sprint</li></ul></div>
-<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t" aria-hidden="true">Backlog<svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+<ul class="keys" aria-label="Keys in the backlog"><li><kbd>Alt-k</kbd> / <kbd>Alt-j</kbd> rank</li><li><kbd>Space s m</kbd> move to a sprint</li><li><kbd>Space s s</kbd> start the sprint</li></ul></div>
+<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t" aria-hidden="true">Backlog</span></div>
 <a class="shot" href="media/backlog.webp"><img src="media/backlog.webp" width="1650" height="960" loading="lazy" decoding="async" alt="Backlog as sprints: the active sprint with its goal and issues, the next sprint, and the backlog, with status, assignee, points and epic columns"></a>
 </figure>
 </div>
@@ -262,27 +261,27 @@ footer a{display:inline-flex;align-items:center;gap:.4rem;vertical-align:middle}
 <div class="step">
 <div class="txt"><h3>JQL and saved filters</h3><p>A JQL query or a saved filter opens as an issue list in its own tab, and <kbd>/</kbd> searches issues by words or JQL. Tabs sit over the active site, and a local cache lets views open instantly.</p>
 <ul class="keys" aria-label="Keys for searches and tabs"><li><kbd>/</kbd> search</li><li><kbd>Ctrl-t</kbd> new tab</li><li><kbd>Tab</kbd> next tab</li></ul></div>
-<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t" aria-hidden="true">JQL search<svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t" aria-hidden="true">JQL search</span></div>
 <a class="shot" href="media/jql-search.webp"><img src="media/jql-search.webp" width="1650" height="960" loading="lazy" decoding="async" alt="A JQL query as a third tab, listing four matching issues with key, type, summary, status, assignee and epic"></a>
 </figure>
 </div>
 
 <div class="step">
 <div class="txt"><h3>Issue view and comments</h3><p>Description and comments as formatted text, plus sub-tasks, an epic's children, linked issues and remote links. Add, edit and delete comments without leaving the terminal, and copy text from the view to the system clipboard.</p>
-<ul class="keys" aria-label="Keys in the issue view"><li><kbd>Space</kbd><kbd>m</kbd><kbd>a</kbd> comment</li><li><kbd>v</kbd> select</li><li><kbd>y</kbd> copy</li><li><kbd>Space</kbd><kbd>o</kbd> open in the browser</li></ul></div>
-<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t" aria-hidden="true">Issue<svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+<ul class="keys" aria-label="Keys in the issue view"><li><kbd>Space m a</kbd> comment</li><li><kbd>v</kbd> select</li><li><kbd>y</kbd> copy</li><li><kbd>Space o</kbd> open in the browser</li></ul></div>
+<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t" aria-hidden="true">Issue</span></div>
 <a class="shot" href="media/issue-detail.webp"><img src="media/issue-detail.webp" width="1650" height="960" loading="lazy" decoding="async" alt="Issue view over the board: description with acceptance criteria as formatted text, linked issues, comments with author and age, and a details pane with status, priority, assignee, labels, epic, sprint and story points"></a>
 </figure>
 </div>
 
 <div class="step">
 <div class="txt"><h3>Change status</h3><p>Pick the target status from a filtered list, or move the card on the board. Jira has no undo, so check the target before you accept.</p>
-<ul class="keys" aria-label="Keys to change the status"><li><kbd>Space</kbd><kbd>i</kbd><kbd>s</kbd> change the status</li><li><kbd>Alt-l</kbd> next column</li></ul></div>
+<ul class="keys" aria-label="Keys to change the status"><li><kbd>Space i s</kbd> change the status</li><li><kbd>Alt-l</kbd> next column</li></ul></div>
 <div class="duo">
-<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t">1. Pick the target<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t">1. Pick the target</span></div>
 <a class="shot" href="media/status-picker.webp"><img src="media/status-picker.webp" width="1650" height="960" loading="lazy" decoding="async" alt="The issue view with a small Move to list on its status, the target status In Review typed into the filter"></a>
 </figure>
-<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t">2. After the change<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t">2. After the change</span></div>
 <a class="shot" href="media/status-changed.webp"><img src="media/status-changed.webp" width="1650" height="960" loading="lazy" decoding="async" alt="The issue list again after the change, with the issue now in the new status"></a>
 </figure>
 </div>
@@ -296,14 +295,14 @@ footer a{display:inline-flex;align-items:center;gap:.4rem;vertical-align:middle}
 <h2><span class="n" aria-hidden="true">02</span>Everything in the box</h2>
 <p class="sub">Besides the screens above:</p>
 <ul class="more">
+<li>Done cutoff of a Kanban board: follows Jira's own "Hide done work items after" (read, never written), with a quick picker per tab (1 to 4 weeks, all)</li>
 <li>Create, edit and delete epics, stories, tasks, bugs and sub-tasks, with each project's required fields</li>
-<li>Command palette, configurable vim-style keys and full mouse support</li>
-<li>Profiles: saved sites and accounts, one active at a time, quick switch</li>
 <li>Company-managed and team-managed projects alike</li>
+<li>Profiles: saved sites and accounts, one active at a time, quick switch</li>
 <li>Start target on the command line: <code>geeratya GEN-123</code>, <code>--board</code>, <code>--backlog</code>, <code>--jql</code>, <code>--filter</code> open one tab</li>
+<li>Command palette, configurable vim-style keys and full mouse support</li>
 <li>Settings screen: change the theme and the options visually, saved at once</li>
 <li>Update hint and <code>geeratya update</code>: the status bar tells when a newer release exists (checked once a day in the background, can be turned off), and <code>geeratya update</code> brings the install to it (script installs; package-managed installs get the matching command)</li>
-<li>Done cutoff of a Kanban board: follows Jira's own "Hide done work items after" (read, never written), with a quick picker per tab (1 to 4 weeks, all)</li>
 </ul>
 <p>Attachments and images are shown as links that open in the browser, never rendered in the terminal.</p>
 </section>
@@ -364,11 +363,11 @@ footer a{display:inline-flex;align-items:center;gap:.4rem;vertical-align:middle}
 <button type="button" class="prev" aria-label="Previous screenshot" title="Previous (Left arrow)">&#x2190;</button>
 <button type="button" class="next" aria-label="Next screenshot" title="Next (Right arrow)">&#x2192;</button>
 <figure><img alt=""></figure>
-<figcaption><span class="ct"></span><span class="ct">, </span><span class="n"></span><span class="sw">, scroll sideways</span></figcaption>
+<p class="cap"><span class="ct"></span><span class="ct">, </span><span class="n"></span><span class="sw">, scroll sideways</span></p>
 </dialog>
 <script>
 (function(){var d=document.getElementById("lb");if(!d||typeof d.showModal!=="function")return;
-var links=[].slice.call(document.querySelectorAll("a.shot")),img=d.querySelector("img"),ct=d.querySelector("figcaption .ct"),cn=d.querySelector("figcaption .n"),i=0,back=null;
+var links=[].slice.call(document.querySelectorAll("a.shot")),img=d.querySelector("img"),ct=d.querySelector(".cap .ct"),cn=d.querySelector(".cap .n"),i=0,back=null;
 function show(n){i=(n+links.length)%links.length;var l=links[i],t=l.querySelector("img");img.src=l.href;img.alt=t.alt;ct.textContent=t.alt;cn.textContent=(i+1)+" of "+links.length}
 links.forEach(function(l,n){l.addEventListener("click",function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();back=l;show(n);d.showModal()})});
 d.querySelector(".close").addEventListener("click",function(){d.close()});
@@ -401,16 +400,16 @@ copy(t).then(function(){b.textContent="Copied";b.removeAttribute("data-failed");
 (function(){
 var v=document.getElementById("demo");
 if(v&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){v.loop=true;v.muted=true;var user=false;
-v.addEventListener("pause",function(){if(v._auto)v._auto=false;else user=true});
-new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!user){var p=v.play();if(p&&p.catch)p.catch(function(){})}}else if(!v.paused){v._auto=true;v.pause()}})},{threshold:.5}).observe(v)}
+v.addEventListener("pause",function(){if(v._auto)v._auto=false;else user=true});v.addEventListener("play",function(){if(v._ap)v._ap=false;else user=false});
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!user&&v.paused){v._ap=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}}else if(!v.paused){v._auto=true;v.pause()}})},{threshold:.5}).observe(v)}
 var nav=[].slice.call(document.querySelectorAll(".rail ol a"));
 if("IntersectionObserver" in window){var on=function(id){nav.forEach(function(a){if(a.getAttribute("href")==="#"+id)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})};
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id)})},{rootMargin:"-45% 0px -50% 0px"});
-nav.forEach(function(a){var t=document.querySelector(a.getAttribute("href"));if(t)io.observe(t)})}
+nav.forEach(function(a){var t=document.querySelector(a.getAttribute("href"));if(t)io.observe(t)});var hero=document.querySelector(".hero"),sup=document.querySelector(".support");if(hero)io.observe(hero);if(sup)io.observe(sup)}
 var ua=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"";
 if(/^win/i.test(ua)){var l=document.getElementById("oneliners"),w=l&&l.querySelector('[data-os="windows"]');if(w)l.insertBefore(w,l.firstElementChild)}
 var out=document.getElementById("latest");
-if(out&&window.fetch){fetch("https://api.github.com/repos/Aleksanderis/Geeratya/releases/latest",{headers:{Accept:"application/vnd.github+json"}}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.tag_name)return;var d=new Date(j.published_at),a=document.createElement("a");a.href=j.html_url;a.textContent=j.tag_name;out.textContent="Latest release: ";out.appendChild(a);if(!isNaN(d))out.appendChild(document.createTextNode(", "+d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})));out.hidden=false}).catch(function(){})}
+if(out&&window.fetch){fetch("https://api.github.com/repos/Aleksanderis/Geeratya/releases/latest",{headers:{Accept:"application/vnd.github+json"}}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.tag_name)return;var d=new Date(j.published_at),a=document.createElement("a");a.href=j.html_url;a.textContent=j.tag_name;out.textContent="Latest release: ";out.appendChild(a);if(!isNaN(d))out.appendChild(document.createTextNode(", "+d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})));}).catch(function(){})}
 })();
 </script>
 </body>
