@@ -33,15 +33,15 @@
 <link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/charis-sil-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geeratya-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Fonts: self-hosted so every OS sees the same page. Charis SIL (SIL, the OFL version of Charter) and JetBrains Mono, both SIL Open Font License; licences in assets/fonts. */
-@font-face{font-family:"Charis SIL";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/charis-sil-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:"Charis SIL";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/charis-sil-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:"Charis SIL";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/charis-sil-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:"Charis SIL";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/charis-sil-700-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url("assets/fonts/jetbrains-mono-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url("assets/fonts/jetbrains-mono-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+/* Fonts: self-hosted so every OS sees the same page. Geeratya Serif is Charis SIL (SIL International, the OFL version of Charter) subset and renamed, since "Charis" and "SIL" are Reserved Font Names; JetBrains Mono as is. Both SIL Open Font License; licences and notes in assets/fonts. */
+@font-face{font-family:"Geeratya Serif";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/geeratya-serif-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Geeratya Serif";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/geeratya-serif-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Geeratya Serif";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/geeratya-serif-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Geeratya Serif";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/geeratya-serif-700-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 800;font-display:swap;src:url("assets/fonts/jetbrains-mono-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 800;font-display:swap;src:url("assets/fonts/jetbrains-mono-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 /* Palette: calm forest green (deep green-black dark, warm paper light) with neutral warm off-white text; green only for accent, links, buttons, frames and small details. Theme: dark by default, light under prefers-color-scheme:light, or forced with <html data-theme="light|dark"> (the toggle sets it; absent means follow the system).
    Alternative: slate (blue-grey on the logo ink #1e1e2e), behind <html data-palette="slate">. */
 :root{color-scheme:dark light;--bg:#0f1511;--panel:#151d18;--raise:#1c2620;--fg:#e9e6de;--muted:#aaaea3;--accent:#6fae84;--on-accent:#0c120e;--line:#2b382f;--term:#101512;--danger:#f0897c;--shadow:0 18px 40px -20px #000}
@@ -51,7 +51,7 @@
 :root[data-palette="slate"]{--bg:#1e1e2e;--panel:#25253a;--raise:#2d2d44;--fg:#dfe3f2;--muted:#a3a9c4;--accent:#9fb0e8;--on-accent:#1e1e2e;--line:#38384f;--term:#1e1e2e;--shadow:0 18px 40px -20px #000}
 @media (prefers-color-scheme:light){:root[data-palette="slate"]:not([data-theme="dark"]){--bg:#f1f2f6;--panel:#e6e8ef;--raise:#fbfbfd;--fg:#1e1e2e;--muted:#515670;--accent:#3f4f9a;--on-accent:#fbfbfd;--line:#cdd0de;--shadow:0 18px 40px -24px #3b3f5c}}
 :root[data-palette="slate"][data-theme="light"]{--bg:#f1f2f6;--panel:#e6e8ef;--raise:#fbfbfd;--fg:#1e1e2e;--muted:#515670;--accent:#3f4f9a;--on-accent:#fbfbfd;--line:#cdd0de;--shadow:0 18px 40px -24px #3b3f5c}
-:root{--mono:"JetBrains Mono",ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace;--serif:"Charis SIL",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif}
+:root{--mono:"JetBrains Mono",ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace;--serif:"Geeratya Serif",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:1rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -116,7 +116,9 @@ h3{font-size:1.1rem;margin-bottom:.4rem}
 @keyframes blink{50%{opacity:0}}
 .hero .lead{font-size:1.3rem;line-height:1.45;max-width:40rem;margin:1rem 0 .7rem}
 .hero .what{max-width:40rem;margin:0}
-.stage{margin:0 -16px;padding:0 16px 2.5rem;background:linear-gradient(to bottom,transparent 0 42%,var(--panel) 42%)}
+.stage{position:relative;margin:0 -16px;padding:0 16px 2.5rem}
+.stage::before{content:"";position:absolute;inset:42% 0 0;background:var(--panel);z-index:-1}
+@media (min-width:93rem){.stage::before{border-radius:0 12px 12px 0}}
 @media (min-width:64rem){.stage{margin:0 -3rem;padding:0 3rem 3.5rem}}
 .hero + section{margin-top:0;border-top:0;padding-top:4.5rem}
 .latest{margin:-.4rem 0 1.4rem;min-height:1.65em;color:var(--muted);font:.85rem/1.65 var(--mono)}
@@ -161,9 +163,10 @@ h3{font-size:1.1rem;margin-bottom:.4rem}
 .more li b{font:600 .85rem/1.9 var(--mono);color:var(--accent)}
 @media (max-width:30rem){.more li{grid-template-columns:1fr;gap:.1rem}}
 .more code,.note code{white-space:nowrap}
+@media (max-width:30rem){.note code{white-space:normal;overflow-wrap:anywhere}}
 
 /* Install */
-.routes{display:grid;gap:1.2rem;margin:1.5rem 0;padding:0;list-style:none}
+.routes{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem;margin:1.5rem 0;padding:0;list-style:none}
 .routes h3,.routes h4{margin:0 0 .4rem;font:600 1rem var(--mono)}
 .note{margin:.4rem 0 0;color:var(--muted);font-size:.95rem}
 details.others{margin:2rem 0 0;border:1px solid var(--line);border-radius:8px;padding:0 1.2rem}
@@ -190,8 +193,7 @@ details.others .routes{margin-top:.5rem}
 .copy[hidden]{display:none}
 .copy[data-failed]{border-color:#f0897c;color:#f0897c}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.soon{display:none}
-[data-pending] .soon,[data-winget-pending] .soon-winget{display:inline}
+[data-winget-pending] .soon-winget{display:inline}
 .soon-winget{display:none}
 [data-winget-pending] .zip{display:none}
 .docs{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:.95rem}
@@ -320,21 +322,21 @@ footer a{display:inline-flex;align-items:center;gap:.4rem;vertical-align:middle}
 <h2><span class="n" aria-hidden="true">02</span>Everything in the box</h2>
 <p class="sub">Besides the screens above:</p>
 <ul class="more">
-<li><b>Done work</b><span>Done cutoff of a Kanban board: follows Jira's own "Hide done work items after" (read, never written), with a quick picker per tab (1 to 4 weeks, all)</span></li>
-<li><b>Issues</b><span>Create, edit and delete epics, stories, tasks, bugs and sub-tasks, with each project's required fields</span></li>
-<li><b>Projects</b><span>Company-managed and team-managed projects alike</span></li>
-<li><b>Sites</b><span>Profiles: saved sites and accounts, one active at a time, quick switch</span></li>
-<li><b>Command line</b><span>Start target on the command line: <code>geeratya GEN-123</code>, <code>--board</code>, <code>--backlog</code>, <code>--jql</code>, <code>--filter</code> open one tab</span></li>
-<li><b>Keys</b><span>Command palette, configurable vim-style keys and full mouse support</span></li>
-<li><b>Settings</b><span>Settings screen: change the theme and the options visually, saved at once</span></li>
-<li><b>Updates</b><span>Update hint and <code>geeratya update</code>: the status bar tells when a newer release exists (checked once a day in the background, can be turned off), and <code>geeratya update</code> brings the install to it (script installs; package-managed installs get the matching command)</span></li>
+<li><b>Done work</b><span class="sr">: </span><span>Done cutoff of a Kanban board: follows Jira's own "Hide done work items after" (read, never written), with a quick picker per tab (1 to 4 weeks, all)</span></li>
+<li><b>Issues</b><span class="sr">: </span><span>Create, edit and delete epics, stories, tasks, bugs and sub-tasks, with each project's required fields</span></li>
+<li><b>Projects</b><span class="sr">: </span><span>Company-managed and team-managed projects alike</span></li>
+<li><b>Sites</b><span class="sr">: </span><span>Profiles: saved sites and accounts, one active at a time, quick switch</span></li>
+<li><b>Command line</b><span class="sr">: </span><span>Start target on the command line: <code>geeratya GEN-123</code>, <code>--board</code>, <code>--backlog</code>, <code>--jql</code>, <code>--filter</code> open one tab</span></li>
+<li><b>Keys</b><span class="sr">: </span><span>Command palette, configurable vim-style keys and full mouse support</span></li>
+<li><b>Settings</b><span class="sr">: </span><span>Settings screen: change the theme and the options visually, saved at once</span></li>
+<li><b>Updates</b><span class="sr">: </span><span>Update hint and <code>geeratya update</code>: the status bar tells when a newer release exists (checked once a day in the background, can be turned off), and <code>geeratya update</code> brings the install to it (script installs; package-managed installs get the matching command)</span></li>
 </ul>
 <p>Attachments and images are shown as links that open in the browser, never rendered in the terminal.</p>
 </section>
 
 <section id="install">
 <h2><span class="n" aria-hidden="true">03</span>Install it, connect it, press <kbd>?</kbd></h2>
-<p class="sub">Needs a Jira Cloud site, an Atlassian account on it and an API token. Any terminal works; truecolor looks best. One line installs the latest release; run it again, or <code>geeratya update</code>, to update.<span class="soon"> No release is published yet: every route below is available with the first release.</span></p>
+<p class="sub">Needs a Jira Cloud site, an Atlassian account on it and an API token. Any terminal works; truecolor looks best. One line installs the latest release; run it again, or <code>geeratya update</code>, to update.</p>
 <ul class="routes" id="oneliners">
 <li data-os="unix"><h3>Linux (x64, arm64) and macOS (Apple silicon)</h3><div class="cmd"><pre><code>curl -fsSL https://raw.githubusercontent.com/Aleksanderis/Geeratya/main/scripts/install.sh | sh</code></pre><button type="button" class="copy" aria-label="Copy the Linux and macOS install command" hidden>Copy</button></div>
 <p class="note">Checks the download against the release checksums and puts <code>geeratya</code> in <code>~/.local/bin</code>, no root or sudo. Needs glibc (not Alpine). For a native package see the other ways below.</p></li>
@@ -346,7 +348,7 @@ footer a{display:inline-flex;align-items:center;gap:.4rem;vertical-align:middle}
 <p class="note">Files for the routes below are on <a href="https://github.com/Aleksanderis/Geeratya/releases">Releases</a>; replace <code>&lt;version&gt;</code> with the release you downloaded.</p>
 <ul class="routes">
 <li><h4>Homebrew (macOS and Linux)</h4><div class="cmd"><pre><code>brew install aleksanderis/tap/geeratya</code></pre><button type="button" class="copy" aria-label="Copy the brew command" hidden>Copy</button></div></li>
-<li data-winget-pending><h4>Windows, winget</h4><div class="cmd"><pre><code>winget install Geeratya.Geeratya</code></pre><button type="button" class="copy" aria-label="Copy the winget command" hidden>Copy</button></div>
+<li data-winget-pending><h4>Windows, winget</h4><div class="cmd"><pre data-prompt="PS>"><code>winget install Geeratya.Geeratya</code></pre><button type="button" class="copy" aria-label="Copy the winget command" hidden>Copy</button></div>
 <p class="note"><span class="soon-winget">winget is pending review; until then use the PowerShell line above, or </span><span class="zip">Or </span>use the Windows archive below.</p></li>
 <li><h4>Debian / Ubuntu</h4><div class="cmd"><pre><code>sudo apt install ./geeratya_&lt;version&gt;_amd64.deb</code></pre></div>
 <p class="note">On arm64: <code>geeratya_&lt;version&gt;_arm64.deb</code>.</p></li>
@@ -427,10 +429,11 @@ var v=document.getElementById("demo");
 if(v&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){v.loop=true;v.muted=true;var user=false;
 v.addEventListener("pause",function(){if(v._auto)v._auto=false;else user=true});v.addEventListener("play",function(){if(v._ap)v._ap=false;else user=false});
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!user&&v.paused){v._ap=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}}else if(!v.paused){v._auto=true;v.pause()}})},{threshold:.5}).observe(v)}
-var nav=[].slice.call(document.querySelectorAll(".rail ol a"));
-if("IntersectionObserver" in window){var on=function(id){nav.forEach(function(a){if(a.getAttribute("href")==="#"+id)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})};
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id)})},{rootMargin:"-45% 0px -50% 0px"});
-nav.forEach(function(a){var t=document.querySelector(a.getAttribute("href"));if(t)io.observe(t)});var hero=document.querySelector(".hero");if(hero)io.observe(hero);var last=nav[nav.length-1];addEventListener("scroll",function(){if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)on(last.getAttribute("href").slice(1))},{passive:true})}
+var nav=[].slice.call(document.querySelectorAll(".rail ol a")),secs=nav.map(function(a){return document.querySelector(a.getAttribute("href"))}),tick=false;
+function mark(){tick=false;var de=document.documentElement,band=innerHeight*.45,cur=-1;
+if(innerHeight+scrollY>=de.scrollHeight-4)cur=secs.length-1;else secs.forEach(function(t,i){if(t&&t.getBoundingClientRect().top<=band)cur=i});
+nav.forEach(function(a,i){if(i===cur)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})}
+addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(mark)}},{passive:true});addEventListener("resize",mark);mark();
 var ua=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"";
 if(/^win/i.test(ua)){var l=document.getElementById("oneliners"),w=l&&l.querySelector('[data-os="windows"]');if(w)l.insertBefore(w,l.firstElementChild)}
 var out=document.getElementById("latest");
