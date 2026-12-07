@@ -35,9 +35,9 @@
 <style>
 /* Palette: calm forest green (deep green-black dark, warm paper light) with neutral warm off-white text; green only for accent, links, buttons, frames and small details. Theme: dark by default, light under prefers-color-scheme:light, or forced with <html data-theme="light|dark"> (the toggle sets it; absent means follow the system).
    Alternative: slate (blue-grey on the logo ink #1e1e2e), behind <html data-palette="slate">. */
-:root{color-scheme:dark light;--bg:#0f1511;--panel:#151d18;--raise:#1c2620;--fg:#e9e6de;--muted:#aaaea3;--accent:#6fae84;--on-accent:#0c120e;--line:#2b382f;--term:#101512;--shadow:0 18px 40px -20px #000}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f1ea;--panel:#e8e6dc;--raise:#fbfaf5;--fg:#1d211e;--muted:#555b53;--accent:#2f6a47;--on-accent:#fbfaf5;--line:#cdcabc;--shadow:0 18px 40px -24px #4c4a38}}
-:root[data-theme="light"]{color-scheme:light;--bg:#f3f1ea;--panel:#e8e6dc;--raise:#fbfaf5;--fg:#1d211e;--muted:#555b53;--accent:#2f6a47;--on-accent:#fbfaf5;--line:#cdcabc;--shadow:0 18px 40px -24px #4c4a38}
+:root{color-scheme:dark light;--bg:#0f1511;--panel:#151d18;--raise:#1c2620;--fg:#e9e6de;--muted:#aaaea3;--accent:#6fae84;--on-accent:#0c120e;--line:#2b382f;--term:#101512;--danger:#f0897c;--shadow:0 18px 40px -20px #000}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f1ea;--panel:#e8e6dc;--raise:#fbfaf5;--fg:#1d211e;--muted:#555b53;--accent:#2f6a47;--on-accent:#fbfaf5;--line:#cdcabc;--danger:#a8291f;--shadow:0 18px 40px -24px #4c4a38}}
+:root[data-theme="light"]{color-scheme:light;--bg:#f3f1ea;--panel:#e8e6dc;--raise:#fbfaf5;--fg:#1d211e;--muted:#555b53;--accent:#2f6a47;--on-accent:#fbfaf5;--line:#cdcabc;--danger:#a8291f;--shadow:0 18px 40px -24px #4c4a38}
 :root[data-theme="dark"]{color-scheme:dark}
 :root[data-palette="slate"]{--bg:#1e1e2e;--panel:#25253a;--raise:#2d2d44;--fg:#dfe3f2;--muted:#a3a9c4;--accent:#9fb0e8;--on-accent:#1e1e2e;--line:#38384f;--term:#1e1e2e;--shadow:0 18px 40px -20px #000}
 @media (prefers-color-scheme:light){:root[data-palette="slate"]:not([data-theme="dark"]){--bg:#f1f2f6;--panel:#e6e8ef;--raise:#fbfbfd;--fg:#1e1e2e;--muted:#515670;--accent:#3f4f9a;--on-accent:#fbfbfd;--line:#cdd0de;--shadow:0 18px 40px -24px #3b3f5c}}
@@ -54,16 +54,23 @@ a:focus-visible,video:focus-visible{outline:2px solid var(--accent);outline-offs
 svg.gh{width:1.15em;height:1.15em;fill:currentColor;flex:none}
 code,kbd,pre{font-family:var(--mono);font-size:.9em}
 code{background:var(--panel);border:1px solid var(--line);padding:.05rem .35rem;border-radius:4px}
+p,li{text-wrap:pretty}
+::selection{background:var(--accent);color:var(--on-accent)}
+kbd+kbd{margin-left:.25em}
 kbd{display:inline-block;min-width:1.8em;text-align:center;padding:.05rem .45rem;border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;background:var(--raise);color:var(--fg)}
 pre{margin:0;padding:1rem 1.2rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
 pre code{background:none;border:0;padding:0}
 
 /* Frame: a terminal window, echoing the logo */
 .win{margin:0;border:2px solid var(--accent);border-radius:12px;background:var(--term);overflow:hidden;box-shadow:var(--shadow)}
-.win .bar{height:28px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--accent)}
+.win .bar{min-height:28px;display:flex;align-items:center;gap:6px;padding:7px 12px;background:var(--accent)}
 .win .bar i{width:9px;height:9px;border-radius:50%;background:var(--term)}
+.win .bar .t{margin-left:auto;font:600 .78rem/1 var(--mono);color:var(--on-accent)}
+.win .bar .t svg{width:.95rem;height:.95rem;vertical-align:-.2em;margin-left:.35rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .win img,.win video{display:block;width:100%;height:auto}
-.win a.shot{display:block;cursor:zoom-in}
+.win a.shot{display:block;cursor:zoom-in;position:relative}
+.win a.shot::before{content:"Loading screenshot";position:absolute;inset:0;display:grid;place-items:center;font:.85rem var(--mono);color:#aaaea3}
+.win a.shot img{position:relative}
 .win a.shot:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
 
 /* Layout: a left rail on wide screens, a top bar on narrow ones */
@@ -73,6 +80,9 @@ pre code{background:none;border:0;padding:0}
 .rail .brand{font-weight:700;font-size:1.05rem}
 .rail ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}
 .rail ol a::before{content:attr(data-n);color:var(--accent)}
+.rail ol a[aria-current]{color:var(--accent)}
+@media (max-width:63.99rem){.rail .theme{margin-left:auto}.rail ol{order:3;width:100%}}
+@media (max-width:30rem){.rail ol{gap:.2rem .9rem}.rail ol a::before{content:none}}
 @media (min-width:64rem){
  body{display:grid;grid-template-columns:15rem minmax(0,1fr)}
  .rail{position:sticky;top:0;height:100vh;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2rem;padding:2rem 1.5rem;border-bottom:0;border-right:1px solid var(--line)}
@@ -82,17 +92,20 @@ pre code{background:none;border:0;padding:0}
 main{padding:0 16px 4rem;max-width:78rem;width:100%}
 @media (min-width:64rem){main{padding:0 3rem 5rem}}
 section{padding-top:4.5rem}
-h1,h2,h3{font-family:var(--mono);line-height:1.2;margin:0}
+h1,h2,h3,h4{font-family:var(--mono);line-height:1.2;margin:0;text-wrap:balance}
 h2{font-size:1.5rem}
-h2 .n{display:block;color:var(--accent);font-size:.85rem;font-weight:400;letter-spacing:.08em;margin-bottom:.4rem}
+h2 .n{color:var(--accent);font-weight:400;margin-right:.6em}
 h3{font-size:1.1rem;margin-bottom:.4rem}
-.sub{color:var(--muted);max-width:42rem}
+.sub{color:var(--muted);max-width:65ch}
 
 /* Hero: text first, big window below */
 .hero{padding-top:3rem}
 .hero h1{font-size:clamp(2.6rem,8vw,4.6rem);letter-spacing:-.03em}
 .hero h1 span{color:var(--accent)}
-.hero .lead{font-size:1.3rem;max-width:40rem;margin:1rem 0}
+.hero .lead{font-size:1.3rem;line-height:1.45;max-width:40rem;margin:1rem 0 .7rem}
+.hero .what{max-width:40rem;margin:0}
+.latest{margin:-.4rem 0 1.4rem;color:var(--muted);font:.85rem var(--mono)}
+.latest[hidden]{display:none}
 .btns{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.4rem 0 1.2rem;font-family:var(--mono);font-size:.95rem}
 .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.6rem 1.1rem;border-radius:8px;text-decoration:none;border:2px solid var(--accent)}
 .btn.main{background:var(--accent);color:var(--on-accent);font-weight:700}
@@ -103,9 +116,11 @@ h3{font-size:1.1rem;margin-bottom:.4rem}
 /* Tour: a caption, then the still at the full width of the column (click opens it full size) */
 .tour{display:grid;gap:4rem;margin-top:2.5rem}
 .step{display:grid;gap:1rem}
-.step .txt{font-size:1rem;max-width:44rem}
+.step .txt{font-size:1rem;max-width:65ch}
 .step .txt p{margin:0;color:var(--muted)}
+.step .keys{margin:.7rem 0 0;font-size:.9rem}
 .duo{display:grid;gap:1.5rem}
+@media (min-width:90rem){.duo{grid-template-columns:1fr 1fr}}
 .hint{margin:.6rem 0 0;color:var(--muted);font-size:.9rem}
 
 /* Lightbox: a still at full size over the page */
@@ -121,24 +136,38 @@ h3{font-size:1.1rem;margin-bottom:.4rem}
 .lb .prev,.lb .next{top:50%;transform:translateY(-50%)}
 .lb .prev{left:.8rem}
 .lb .next{right:.8rem}
-@media (max-width:40rem){.lb .prev,.lb .next{top:.6rem;transform:none}.lb .next{left:4rem;right:auto}.lb figure{display:block;overflow:auto;padding:3.8rem 0 1rem;cursor:auto}.lb img{max-width:none;max-height:none;height:100%;min-height:20rem}.lb figcaption{display:none}}
+.lb .sw{display:none}
+@media (max-width:40rem){.lb .prev,.lb .next{top:.6rem;transform:none}.lb .next{left:4rem;right:auto}.lb figure{display:block;overflow:auto;padding:3.8rem 0 1rem;cursor:auto}.lb img{max-width:none;max-height:none;height:100%;min-height:20rem}.lb figcaption{position:absolute;top:.6rem;left:7.4rem;right:4rem;padding:0;line-height:2.6rem;text-align:left;font:.85rem var(--mono)}.lb .ct{display:none}.lb .sw{display:inline}}
 
 /* The rest of the list */
 .more{columns:2 20rem;column-gap:2.5rem;margin:1.5rem 0;padding:0;list-style:none}
 .more li{break-inside:avoid;padding:.55rem 0 .55rem 1.4rem;border-top:1px solid var(--line);position:relative}
 .more li::before{content:">";position:absolute;left:0;font-family:var(--mono);color:var(--accent)}
+.more code,.note code{white-space:nowrap}
 
 /* Install */
 .routes{display:grid;gap:1.2rem;margin:1.5rem 0;padding:0;list-style:none}
-.routes h3{margin:0 0 .4rem;font:600 1rem var(--mono)}
-.routes .note{margin:.4rem 0 0;color:var(--muted);font-size:.95rem}
-.other{margin:2rem 0 0;font:600 1.1rem var(--mono)}
+.routes h3,.routes h4{margin:0 0 .4rem;font:600 1rem var(--mono)}
+.note{margin:.4rem 0 0;color:var(--muted);font-size:.95rem}
+details.others{margin:2rem 0 0;border:1px solid var(--line);border-radius:8px;padding:0 1.2rem}
+details.others summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.7rem;padding:1rem 0}
+details.others summary::-webkit-details-marker{display:none}
+details.others summary::before{content:"";flex:none;width:.5rem;height:.5rem;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);transition:transform .2s cubic-bezier(.16,1,.3,1)}
+details.others[open] summary::before{transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){details.others summary::before{transition:none}}
+details.others summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+details.others summary h3{font:600 1.1rem var(--mono);margin:0}
+details.others summary span{color:var(--muted);font-size:.95rem}
+@media (max-width:40rem){details.others summary{flex-wrap:wrap;row-gap:.2rem}details.others summary span{flex-basis:100%;padding-left:1.2rem}}
+details.others[open]{padding-bottom:1.2rem}
+details.others .routes{margin-top:.5rem}
 .cmd{display:flex;align-items:stretch;gap:.5rem}
 .cmd pre{flex:1;margin:0;overflow-x:auto}
 .copy{font-family:var(--mono);font-size:.85rem;padding:0 .8rem;color:var(--fg);background:var(--raise);border:1px solid var(--line);border-radius:8px;cursor:pointer}
 .copy:hover{border-color:var(--accent);color:var(--accent)}
 .copy[hidden]{display:none}
-.copy[data-failed]{border-color:#c0392b;color:#c0392b}
+.copy[data-failed]{border-color:var(--danger);color:var(--danger)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .soon{display:none}
 [data-pending] .soon,[data-winget-pending] .soon-winget{display:inline}
 .soon-winget{display:none}
@@ -155,8 +184,8 @@ h3{font-size:1.1rem;margin-bottom:.4rem}
 .theme[data-mode="system"] .i-sys,.theme[data-mode="light"] .i-sun,.theme[data-mode="dark"] .i-moon{display:block}
 .support{margin:5rem 0 0;padding:3rem 1.5rem;text-align:center;background:var(--panel);border-radius:12px}
 .support p{margin:0 0 1.2rem;font-size:1.1rem}
-.support a.bmc{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.3rem;border:1px solid var(--accent);border-radius:.4rem;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}
-.support a.bmc:hover{filter:brightness(1.1)}
+.support a.bmc{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.25rem;border:2px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent);font-weight:600;text-decoration:none}
+.support a.bmc:hover{background:var(--accent);color:var(--on-accent)}
 .support a.bmc:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .support a.bmc svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 footer{margin-top:3rem;padding:2rem 0 1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between}
@@ -185,11 +214,13 @@ footer a{display:inline-flex;align-items:center;gap:.4rem;vertical-align:middle}
 <main id="content">
 <header class="hero">
 <h1>Geeratya<span>_</span></h1>
-<p class="lead">A keyboard-first terminal client for Jira Cloud: your Kanban board, backlog and issues in the terminal, with vim-style keys. The mouse is optional but fully functional.</p>
+<p class="lead">The Jira web UI is slow and mouse-heavy for what you do many times a day. Geeratya does it from the keyboard, in a terminal.</p>
+<p class="what">A keyboard-first terminal client for Jira Cloud: your Kanban board, backlog and issues, with vim-style keys. The mouse is optional but fully functional.</p>
 <div class="btns">
 <a class="btn main" href="#install">Install</a>
 <a class="btn alt" href="https://github.com/Aleksanderis/Geeratya"><svg class="gh" aria-hidden="true"><use href="#gh"/></svg>View on GitHub</a>
 </div>
+<p class="latest" id="latest" hidden></p>
 <ul class="keys" aria-label="A few keys">
 <li><kbd>j</kbd><kbd>k</kbd> move</li>
 <li><kbd>Enter</kbd> open</li>
@@ -198,8 +229,8 @@ footer a{display:inline-flex;align-items:center;gap:.4rem;vertical-align:middle}
 <li><kbd>q</kbd> quit</li>
 </ul>
 <figure class="win">
-<div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-<video width="1650" height="1016" controls muted playsinline preload="metadata" poster="media/demo-poster.webp" aria-label="Geeratya demo: a sprint board, an issue, a Kanban board and a status change">
+<div class="bar"><i></i><i></i><i></i><span class="t">Demo, 0:25</span></div>
+<video id="demo" width="1650" height="1016" controls muted playsinline preload="metadata" poster="media/demo-poster.webp" aria-label="Geeratya demo: a sprint board, an issue, a Kanban board and a status change">
 <source src="media/demo.webm" type="video/webm">
 <img src="media/demo.gif" alt="Geeratya demo: a sprint board, an issue, a Kanban board and a status change" width="960" height="597">
 </video>
@@ -207,103 +238,114 @@ footer a{display:inline-flex;align-items:center;gap:.4rem;vertical-align:middle}
 </header>
 
 <section id="tour">
-<h2><span class="n" aria-hidden="true">01 / TOUR</span>The everyday loop, from the keyboard</h2>
-<p class="sub">The Jira web UI is slow and mouse-heavy for the things done many times a day: look at the board, move a card, open an issue, write a comment, create a sub-task. Geeratya does those in a terminal, fast. The screenshots are of the real UI against a fake Jira.</p>
+<h2><span class="n" aria-hidden="true">01</span>The everyday loop, from the keyboard</h2>
+<p class="sub">Check the board, move a card, open an issue, write a comment, create a sub-task. Every screen below is the real UI, captured against a fake Jira.</p>
+<p class="hint">Click or tap a screenshot to see it full size.</p>
 <div class="tour">
 
 <div class="step">
-<div class="txt"><h3>Kanban board</h3><p>The board's own columns, with cards you can move. Moving a card to another column changes its status.</p></div>
-<figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-<a class="shot" href="media/board.webp"><img src="media/board.webp" width="1650" height="960" loading="lazy" decoding="async" alt="Kanban board with four columns (To Do, In Progress, In Review, Done), each holding cards with epic, summary, labels, type, story points, priority and assignee"></a>
+<div class="txt"><h3>Kanban board</h3><p>The board's own columns, with cards you can move. Moving a card to another column changes its status.</p>
+<ul class="keys" aria-label="Keys on the board"><li><kbd>h</kbd><kbd>l</kbd> column</li><li><kbd>j</kbd><kbd>k</kbd> card</li><li><kbd>Alt-l</kbd><kbd>Alt-h</kbd> move the card</li><li><kbd>Enter</kbd> open</li></ul></div>
+<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t" aria-hidden="true">Board<svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
+<a class="shot" href="media/board.webp"><img src="media/board.webp" width="1650" height="960" decoding="async" alt="Kanban board with four columns (To Do, In Progress, In Review, Done), each holding cards with epic, summary, labels, type, story points, priority and assignee"></a>
 </figure>
 </div>
 
 <div class="step">
-<div class="txt"><h3>Backlog and sprints</h3><p>The backlog, with ranking. On Scrum boards: the backlog as sprints, moving issues between sprints, and creating, starting and completing sprints.</p></div>
-<figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="txt"><h3>Backlog and sprints</h3><p>The backlog, with ranking. On Scrum boards: the backlog as sprints, moving issues between sprints, and creating, starting and completing sprints.</p>
+<ul class="keys" aria-label="Keys in the backlog"><li><kbd>Alt-k</kbd><kbd>Alt-j</kbd> rank</li><li><kbd>Space</kbd><kbd>s</kbd><kbd>m</kbd> move to a sprint</li><li><kbd>Space</kbd><kbd>s</kbd><kbd>s</kbd> start the sprint</li></ul></div>
+<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t" aria-hidden="true">Backlog<svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
 <a class="shot" href="media/backlog.webp"><img src="media/backlog.webp" width="1650" height="960" loading="lazy" decoding="async" alt="Backlog as sprints: the active sprint with its goal and issues, the next sprint, and the backlog, with status, assignee, points and epic columns"></a>
 </figure>
 </div>
 
 <div class="step">
-<div class="txt"><h3>JQL and saved filters</h3><p>A JQL query or a saved filter opens as an issue list in its own tab. Tabs sit over the active site, and a local cache lets views open instantly.</p></div>
-<figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="txt"><h3>JQL and saved filters</h3><p>A JQL query or a saved filter opens as an issue list in its own tab, and <kbd>/</kbd> searches issues by words or JQL. Tabs sit over the active site, and a local cache lets views open instantly.</p>
+<ul class="keys" aria-label="Keys for searches and tabs"><li><kbd>/</kbd> search</li><li><kbd>Ctrl-t</kbd> new tab</li><li><kbd>Tab</kbd> next tab</li></ul></div>
+<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t" aria-hidden="true">JQL search<svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
 <a class="shot" href="media/jql-search.webp"><img src="media/jql-search.webp" width="1650" height="960" loading="lazy" decoding="async" alt="A JQL query as a third tab, listing four matching issues with key, type, summary, status, assignee and epic"></a>
 </figure>
 </div>
 
 <div class="step">
-<div class="txt"><h3>Issue view and comments</h3><p>Description and comments as formatted text, plus sub-tasks, an epic's children, linked issues and remote links. Add, edit and delete comments without leaving the terminal, and copy text from the view to the system clipboard.</p></div>
-<figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="txt"><h3>Issue view and comments</h3><p>Description and comments as formatted text, plus sub-tasks, an epic's children, linked issues and remote links. Add, edit and delete comments without leaving the terminal, and copy text from the view to the system clipboard.</p>
+<ul class="keys" aria-label="Keys in the issue view"><li><kbd>Space</kbd><kbd>m</kbd><kbd>a</kbd> comment</li><li><kbd>v</kbd> select</li><li><kbd>y</kbd> copy</li><li><kbd>Space</kbd><kbd>o</kbd> open in the browser</li></ul></div>
+<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t" aria-hidden="true">Issue<svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
 <a class="shot" href="media/issue-detail.webp"><img src="media/issue-detail.webp" width="1650" height="960" loading="lazy" decoding="async" alt="Issue view over the board: description with acceptance criteria as formatted text, linked issues, comments with author and age, and a details pane with status, priority, assignee, labels, epic, sprint and story points"></a>
 </figure>
 </div>
 
 <div class="step">
-<div class="txt"><h3>Change status</h3><p>Pick the target status from a filtered list, or move the card on the board. Jira has no undo, so check the target before you accept.</p></div>
+<div class="txt"><h3>Change status</h3><p>Pick the target status from a filtered list, or move the card on the board. Jira has no undo, so check the target before you accept.</p>
+<ul class="keys" aria-label="Keys to change the status"><li><kbd>Space</kbd><kbd>i</kbd><kbd>s</kbd> change the status</li><li><kbd>Alt-l</kbd> next column</li></ul></div>
 <div class="duo">
-<figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t">1. Pick the target<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
 <a class="shot" href="media/status-picker.webp"><img src="media/status-picker.webp" width="1650" height="960" loading="lazy" decoding="async" alt="The issue view with a small Move to list on its status, the target status In Review typed into the filter"></a>
 </figure>
-<figure class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<figure class="win"><div class="bar"><i></i><i></i><i></i><span class="t">2. After the change<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div>
 <a class="shot" href="media/status-changed.webp"><img src="media/status-changed.webp" width="1650" height="960" loading="lazy" decoding="async" alt="The issue list again after the change, with the issue now in the new status"></a>
 </figure>
 </div>
 </div>
 
 </div>
-<p class="hint">Click a screenshot to see it full size.</p>
 </section>
 
 <!-- Features mirror README.md; update both together. -->
 <section id="features">
-<h2><span class="n" aria-hidden="true">02 / FEATURES</span>Everything in the box</h2>
-<p class="sub">The screens above are part of this list. The rest of it:</p>
+<h2><span class="n" aria-hidden="true">02</span>Everything in the box</h2>
+<p class="sub">Besides the screens above:</p>
 <ul class="more">
-<li>Done cutoff of a Kanban board: follows Jira's own "Hide done work items after" (read, never written), with a quick picker per tab (1 to 4 weeks, all)</li>
 <li>Create, edit and delete epics, stories, tasks, bugs and sub-tasks, with each project's required fields</li>
-<li>Company-managed and team-managed projects alike</li>
-<li>Profiles: saved sites and accounts, one active at a time, quick switch</li>
-<li>Start target on the command line: <code>geeratya GEN-123</code>, <code>--board</code>, <code>--backlog</code>, <code>--jql</code>, <code>--filter</code> open one tab</li>
 <li>Command palette, configurable vim-style keys and full mouse support</li>
+<li>Profiles: saved sites and accounts, one active at a time, quick switch</li>
+<li>Company-managed and team-managed projects alike</li>
+<li>Start target on the command line: <code>geeratya GEN-123</code>, <code>--board</code>, <code>--backlog</code>, <code>--jql</code>, <code>--filter</code> open one tab</li>
 <li>Settings screen: change the theme and the options visually, saved at once</li>
+<li>Update hint and <code>geeratya update</code>: the status bar tells when a newer release exists (checked once a day in the background, can be turned off), and <code>geeratya update</code> brings the install to it (script installs; package-managed installs get the matching command)</li>
+<li>Done cutoff of a Kanban board: follows Jira's own "Hide done work items after" (read, never written), with a quick picker per tab (1 to 4 weeks, all)</li>
 </ul>
 <p>Attachments and images are shown as links that open in the browser, never rendered in the terminal.</p>
 </section>
 
 <section id="install">
-<h2><span class="n" aria-hidden="true">03 / INSTALL</span>Install it, connect it, press <kbd>?</kbd></h2>
-<p class="sub">Needs a Jira Cloud site, an Atlassian account on it and an API token. Any terminal works; truecolor looks best. One line installs the latest release; run it again to update.<span class="soon"> No release is published yet: every route below is available with the first release.</span></p>
-<ul class="routes">
-<li><h3>Linux (x64, arm64) and macOS (Apple silicon)</h3><div class="cmd"><pre><code>curl -fsSL https://raw.githubusercontent.com/Aleksanderis/Geeratya/main/scripts/install.sh | sh</code></pre><button type="button" class="copy" aria-label="Copy the Linux install command" hidden>Copy</button></div>
-<p class="note">Checks the download against the release checksums and puts <code>geeratya</code> in <code>~/.local/bin</code>, no root or sudo. Needs glibc (not Alpine). For a native package use the .deb, .rpm or Arch package below.</p></li>
-<li><h3>Windows (x64, arm64)</h3><div class="cmd"><pre><code>irm https://raw.githubusercontent.com/Aleksanderis/Geeratya/main/scripts/install.ps1 | iex</code></pre><button type="button" class="copy" aria-label="Copy the Windows install command" hidden>Copy</button></div>
-<p class="note">Installs to <code>%LOCALAPPDATA%\Geeratya</code> and adds it to your user <code>PATH</code>, no admin rights.</p></li>
+<h2><span class="n" aria-hidden="true">03</span>Install it, connect it, press <kbd>?</kbd></h2>
+<p class="sub">Needs a Jira Cloud site, an Atlassian account on it and an API token. Any terminal works; truecolor looks best. One line installs the latest release; run it again, or <code>geeratya update</code>, to update.<span class="soon"> No release is published yet: every route below is available with the first release.</span></p>
+<ul class="routes" id="oneliners">
+<li data-os="unix"><h3>Linux (x64, arm64) and macOS (Apple silicon)</h3><div class="cmd"><pre><code>curl -fsSL https://raw.githubusercontent.com/Aleksanderis/Geeratya/main/scripts/install.sh | sh</code></pre><button type="button" class="copy" aria-label="Copy the Linux and macOS install command" hidden>Copy</button></div>
+<p class="note">Checks the download against the release checksums and puts <code>geeratya</code> in <code>~/.local/bin</code>, no root or sudo. Needs glibc (not Alpine). For a native package see the other ways below.</p></li>
+<li data-os="windows"><h3>Windows (x64, arm64)</h3><div class="cmd"><pre><code>irm https://raw.githubusercontent.com/Aleksanderis/Geeratya/main/scripts/install.ps1 | iex</code></pre><button type="button" class="copy" aria-label="Copy the Windows install command" hidden>Copy</button></div>
+<p class="note">Run it in PowerShell. Installs to <code>%LOCALAPPDATA%\Geeratya</code> and adds it to your user <code>PATH</code>, no admin rights.</p></li>
 </ul>
-<h3 class="other">Other ways to install</h3>
-<p class="note">Files for the routes below are on <a href="https://github.com/Aleksanderis/Geeratya/releases">Releases</a>.</p>
+<details class="others">
+<summary><h3>Other ways to install</h3><span>Homebrew, winget, .deb, .rpm, Arch, archives</span></summary>
+<p class="note">Files for the routes below are on <a href="https://github.com/Aleksanderis/Geeratya/releases">Releases</a>; replace <code>&lt;version&gt;</code> with the release you downloaded.</p>
 <ul class="routes">
-<li><h3>Homebrew (macOS and Linux)</h3><div class="cmd"><pre><code>brew install aleksanderis/tap/geeratya</code></pre><button type="button" class="copy" aria-label="Copy the brew command" hidden>Copy</button></div></li>
-<li data-winget-pending><h3>Windows, winget</h3><div class="cmd"><pre><code>winget install Geeratya.Geeratya</code></pre><button type="button" class="copy" aria-label="Copy the winget command" hidden>Copy</button></div>
-<p class="note"><span class="soon-winget">winget is pending review, so for now </span><span class="zip">Or </span>use the Windows archive below.</p></li>
-<li><h3>Debian / Ubuntu</h3><div class="cmd"><pre><code>sudo apt install ./geeratya_&lt;version&gt;_amd64.deb   # _arm64.deb on arm64</code></pre><button type="button" class="copy" aria-label="Copy the apt command" hidden>Copy</button></div></li>
-<li><h3>Fedora / RHEL</h3><div class="cmd"><pre><code>sudo dnf install ./geeratya-&lt;version&gt;-1.x86_64.rpm   # .aarch64.rpm on arm64</code></pre><button type="button" class="copy" aria-label="Copy the dnf command" hidden>Copy</button></div></li>
-<li><h3>Arch / Omarchy</h3><div class="cmd"><pre><code>sudo pacman -U geeratya-&lt;version&gt;-1-x86_64.pkg.tar.zst   # aarch64 on arm64</code></pre><button type="button" class="copy" aria-label="Copy the pacman command" hidden>Copy</button></div>
-<p class="note">An AUR package (<code>geeratya-bin</code>) is planned.</p></li>
-<li><h3>Windows and Linux archives (x64, arm64)</h3><p class="note">Take the <code>.zip</code> (Windows) or <code>.tar.gz</code> (Linux) for your CPU, unpack it and put <code>geeratya</code> on your <code>PATH</code>.</p></li>
-<li><h3>macOS (Apple silicon)</h3><div class="cmd"><pre><code>tar xzf geeratya-&lt;version&gt;-osx-arm64.tar.gz</code></pre><button type="button" class="copy" aria-label="Copy the tar command" hidden>Copy</button></div>
+<li><h4>Homebrew (macOS and Linux)</h4><div class="cmd"><pre><code>brew install aleksanderis/tap/geeratya</code></pre><button type="button" class="copy" aria-label="Copy the brew command" hidden>Copy</button></div></li>
+<li data-winget-pending><h4>Windows, winget</h4><div class="cmd"><pre><code>winget install Geeratya.Geeratya</code></pre><button type="button" class="copy" aria-label="Copy the winget command" hidden>Copy</button></div>
+<p class="note"><span class="soon-winget">winget is pending review; until then use the PowerShell line above, or </span><span class="zip">Or </span>use the Windows archive below.</p></li>
+<li><h4>Debian / Ubuntu</h4><div class="cmd"><pre><code>sudo apt install ./geeratya_&lt;version&gt;_amd64.deb</code></pre></div>
+<p class="note">On arm64: <code>geeratya_&lt;version&gt;_arm64.deb</code>.</p></li>
+<li><h4>Fedora / RHEL</h4><div class="cmd"><pre><code>sudo dnf install ./geeratya-&lt;version&gt;-1.x86_64.rpm</code></pre></div>
+<p class="note">On arm64: <code>.aarch64.rpm</code>.</p></li>
+<li><h4>Arch / Omarchy</h4><div class="cmd"><pre><code>sudo pacman -U geeratya-&lt;version&gt;-1-x86_64.pkg.tar.zst</code></pre></div>
+<p class="note">On arm64: <code>aarch64</code> in place of <code>x86_64</code>. An AUR package (<code>geeratya-bin</code>) is planned.</p></li>
+<li><h4>Windows and Linux archives (x64, arm64)</h4><p class="note">Take the <code>.zip</code> (Windows) or <code>.tar.gz</code> (Linux) for your CPU, unpack it and put <code>geeratya</code> on your <code>PATH</code>.</p></li>
+<li><h4>macOS (Apple silicon)</h4><div class="cmd"><pre><code>tar xzf geeratya-&lt;version&gt;-osx-arm64.tar.gz</code></pre></div>
 <p class="note">Put <code>geeratya</code> on your <code>PATH</code>. macOS should work, but is not fully tested yet, and the binary is unsigned, so Gatekeeper asks you to allow it: run <code>xattr -d com.apple.quarantine geeratya</code> once.</p></li>
 </ul>
+</details>
 <p>Then start it with <code>geeratya</code>. The <a href="https://github.com/Aleksanderis/Geeratya/blob/main/docs/user-guide.md#start-and-connect">user guide</a> walks through the first start: an API token, a profile and the first board. <kbd>?</kbd> shows the keys of the current view, <kbd>q</kbd> quits.</p>
+<p class="sr" id="copy-status" aria-live="polite"></p>
 </section>
 
 <section id="docs">
-<h2><span class="n" aria-hidden="true">04 / DOCS</span>Read more</h2>
+<h2><span class="n" aria-hidden="true">04</span>Read more</h2>
 <ul class="docs">
 <li><a href="https://github.com/Aleksanderis/Geeratya/blob/main/docs/user-guide.md">User guide</a></li>
 <li><a href="https://github.com/Aleksanderis/Geeratya/blob/main/docs/keymap.md">Key reference</a></li>
 <li><a href="https://github.com/Aleksanderis/Geeratya/blob/main/docs/customising-keys.md">Customising keys</a></li>
-<li><a href="https://github.com/Aleksanderis/Geeratya/blob/main/CONTRIBUTING.md">Contributing</a></li>
+<li><a href="https://github.com/Aleksanderis/Geeratya/blob/main/docs/settings.md">Settings</a></li>
 </ul>
 </section>
 
@@ -314,7 +356,7 @@ footer a{display:inline-flex;align-items:center;gap:.4rem;vertical-align:middle}
 
 <footer>
 <p class="legal">Geeratya is an independent project and is not affiliated with or endorsed by Atlassian. Jira is a trademark of Atlassian.</p>
-<p><a href="https://github.com/Aleksanderis/Geeratya"><svg class="gh" aria-hidden="true"><use href="#gh"/></svg>GitHub</a> · MIT License</p>
+<p><a href="https://github.com/Aleksanderis/Geeratya"><svg class="gh" aria-hidden="true"><use href="#gh"/></svg>GitHub</a> · <a href="https://github.com/Aleksanderis/Geeratya/blob/main/CONTRIBUTING.md">Contributing</a> · MIT License</p>
 </footer>
 </main>
 <dialog class="lb" id="lb" aria-label="Screenshot">
@@ -322,12 +364,12 @@ footer a{display:inline-flex;align-items:center;gap:.4rem;vertical-align:middle}
 <button type="button" class="prev" aria-label="Previous screenshot" title="Previous (Left arrow)">&#x2190;</button>
 <button type="button" class="next" aria-label="Next screenshot" title="Next (Right arrow)">&#x2192;</button>
 <figure><img alt=""></figure>
-<figcaption></figcaption>
+<figcaption><span class="ct"></span><span class="ct">, </span><span class="n"></span><span class="sw">, scroll sideways</span></figcaption>
 </dialog>
 <script>
 (function(){var d=document.getElementById("lb");if(!d||typeof d.showModal!=="function")return;
-var links=[].slice.call(document.querySelectorAll("a.shot")),img=d.querySelector("img"),cap=d.querySelector("figcaption"),i=0,back=null;
-function show(n){i=(n+links.length)%links.length;var l=links[i],t=l.querySelector("img");img.src=l.href;img.alt=t.alt;cap.textContent=t.alt+" ("+(i+1)+" of "+links.length+")"}
+var links=[].slice.call(document.querySelectorAll("a.shot")),img=d.querySelector("img"),ct=d.querySelector("figcaption .ct"),cn=d.querySelector("figcaption .n"),i=0,back=null;
+function show(n){i=(n+links.length)%links.length;var l=links[i],t=l.querySelector("img");img.src=l.href;img.alt=t.alt;ct.textContent=t.alt;cn.textContent=(i+1)+" of "+links.length}
 links.forEach(function(l,n){l.addEventListener("click",function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();back=l;show(n);d.showModal()})});
 d.querySelector(".close").addEventListener("click",function(){d.close()});
 d.querySelector(".prev").addEventListener("click",function(){show(i-1)});
@@ -349,10 +391,27 @@ function legacy(t){var a=document.createElement("textarea"),ok=false;a.value=t;a
 function copy(t){return new Promise(function(res,rej){
 function fall(){legacy(t)?res():rej()}
 if(navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(t).then(res,fall)}catch(e){fall()}}else fall()})}
+var live=document.getElementById("copy-status");function say(m){if(live){live.textContent="";setTimeout(function(){live.textContent=m},50)}}
 function sel(n){try{var r=document.createRange();r.selectNodeContents(n);var s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}
 document.querySelectorAll(".copy").forEach(function(b){b.hidden=false;b.addEventListener("click",function(){
 var pre=b.previousElementSibling,t=pre.textContent.trim();
-copy(t).then(function(){b.textContent="Copied";b.removeAttribute("data-failed")},function(){b.textContent="Copy failed, select the text";b.setAttribute("data-failed","");sel(pre)}).then(function(){clearTimeout(b._t);b._t=setTimeout(function(){b.textContent="Copy";b.removeAttribute("data-failed")},b.hasAttribute("data-failed")?4000:1500)})})})})();
+copy(t).then(function(){b.textContent="Copied";b.removeAttribute("data-failed");say("Copied to the clipboard")},function(){b.textContent="Copy failed, select the text";b.setAttribute("data-failed","");sel(pre);say("Copy failed. The command is selected: copy it with your keyboard.")}).then(function(){clearTimeout(b._t);b._t=setTimeout(function(){b.textContent="Copy";b.removeAttribute("data-failed")},b.hasAttribute("data-failed")?4000:1500)})})})})();
+</script>
+<script>
+(function(){
+var v=document.getElementById("demo");
+if(v&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){v.loop=true;v.muted=true;var user=false;
+v.addEventListener("pause",function(){if(v._auto)v._auto=false;else user=true});
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!user){var p=v.play();if(p&&p.catch)p.catch(function(){})}}else if(!v.paused){v._auto=true;v.pause()}})},{threshold:.5}).observe(v)}
+var nav=[].slice.call(document.querySelectorAll(".rail ol a"));
+if("IntersectionObserver" in window){var on=function(id){nav.forEach(function(a){if(a.getAttribute("href")==="#"+id)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})};
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.id)})},{rootMargin:"-45% 0px -50% 0px"});
+nav.forEach(function(a){var t=document.querySelector(a.getAttribute("href"));if(t)io.observe(t)})}
+var ua=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"";
+if(/^win/i.test(ua)){var l=document.getElementById("oneliners"),w=l&&l.querySelector('[data-os="windows"]');if(w)l.insertBefore(w,l.firstElementChild)}
+var out=document.getElementById("latest");
+if(out&&window.fetch){fetch("https://api.github.com/repos/Aleksanderis/Geeratya/releases/latest",{headers:{Accept:"application/vnd.github+json"}}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.tag_name)return;var d=new Date(j.published_at),a=document.createElement("a");a.href=j.html_url;a.textContent=j.tag_name;out.textContent="Latest release: ";out.appendChild(a);if(!isNaN(d))out.appendChild(document.createTextNode(", "+d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})));out.hidden=false}).catch(function(){})}
+})();
 </script>
 </body>
 </html>
